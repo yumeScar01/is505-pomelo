@@ -43,3 +43,8 @@ export function validate({projects,sessions}){
   if (projects.some(p=>!p.name.trim() || p.budget<0.5 || p.budget>10000 || !/^#[a-f0-9]{6}$/i.test(p.color))) return 'Revisa el nombre, el color y el presupuesto.'
   if (sessions.some(s=>!projects.some(p=>p.id===s.projectId) || !Number.isInteger(s.minutes)||s.minutes<1||s.minutes>1440||!validDay(s.date))) return 'La sesión requiere un proyecto, una fecha y una duración válida.'
 }
+
+export function usagePercent(budgetHours, sessions){
+  const totalMinutes = sessions.reduce((sum, s) => sum + s.minutes, 0)
+  return Math.round((100 * totalMinutes) / (60 * budgetHours))
+}

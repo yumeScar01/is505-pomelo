@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env*
+*.local
+node_modules
+dist
+.vercel
+*.log
+supabase
