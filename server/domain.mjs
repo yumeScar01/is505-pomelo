@@ -48,3 +48,9 @@ export function usagePercent(budgetHours, sessions){
   const totalMinutes = sessions.reduce((sum, s) => sum + s.minutes, 0)
   return Math.round((100 * totalMinutes) / (60 * budgetHours))
 }
+
+export function budgetStatus(percent){
+  if (percent > 100) return 'Presupuesto excedido'
+  if (percent >= 80) return 'Cerca del límite'
+  return 'En control'
+}

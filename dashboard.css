@@ -68,6 +68,14 @@ article+article,.row+.row { border-top:1px solid #e9efeb }
 .track div { background:var(--accent); height:100%; border-radius:inherit }
 .caption { font-size:12px }
 .caption b { font-weight:600 }
+.global-summary { margin:10px 0 6px; padding:10px 13px; border-radius:11px; background:#edf5ee; border:1px solid #d1e3d5; color:var(--forest); font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap }
+.global-summary strong { font-weight:700 }
+.meta-status { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px; font-size:12px }
+.remaining { color:var(--muted) }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:650; letter-spacing:.1px }
+.badge.ok { background:#e3f3e8; color:#155e3d }
+.badge.warn { background:#fef3d9; color:#8a5600 }
+.badge.over { background:#fde7e4; color:#9c2c20 }
 #sesiones { margin-top:20px }
 .filters { margin:20px 0 14px; flex-wrap:wrap }
 .filters input,.filters select { font-size:14px; max-width:100% }

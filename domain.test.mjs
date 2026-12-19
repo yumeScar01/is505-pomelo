@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { example, validate, usagePercent } from './server/domain.mjs'
+import { example, validate, usagePercent, budgetStatus } from './server/domain.mjs'
 
 test('Regla de negocio: el porcentaje de horas usadas se recalcula al registrar sesiones', () => {
   const budgetHours = 10
@@ -49,4 +49,12 @@ test('Regla de negocio: validate rechaza presupuestos, minutos, fechas o relacio
     sessions: [{ ...example.sessions[0], projectId: 'inexistente' }]
   }
   assert.ok(validate(orphanSession))
+})
+
+test('Regla de negocio: budgetStatus clasifica el estado del presupuesto correctamente', () => {
+  assert.equal(budgetStatus(0), 'En control')
+  assert.equal(budgetStatus(79), 'En control')
+  assert.equal(budgetStatus(80), 'Cerca del límite')
+  assert.equal(budgetStatus(100), 'Cerca del límite')
+  assert.equal(budgetStatus(101), 'Presupuesto excedido')
 })

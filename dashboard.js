@@ -78,12 +78,31 @@ function render() {
   el('today').textContent = today.toLocaleDateString('es-EC',{dateStyle:'full'})
   el('addSession').disabled = !data.projects.length
   el('filter').innerHTML = '<option value="">Todos los proyectos</option>'+options(el('filter').value)
+  const totalBudgetMinutes = Math.round(data.projects.reduce((n, p) => n + 60 * Number(p.budget), 0))
+  const totalUsedMinutes = total(data.sessions)
+  const summaryEl = el('globalSummary')
+  if (summaryEl) {
+    if (data.projects.length && totalBudgetMinutes > 0) {
+      const globalPercent = Math.round((100 * totalUsedMinutes) / totalBudgetMinutes)
+      summaryEl.innerHTML = '<span>Resumen global: <strong>'+duration(totalUsedMinutes)+'</strong> de '+duration(totalBudgetMinutes)+'</span><strong>'+globalPercent+' % usado</strong>'
+      summaryEl.hidden = false
+    } else {
+      summaryEl.hidden = true
+    }
+  }
   el('projects').innerHTML = data.projects.map(p => {
     const used = total(forProject(p.id))
-    const percent = Math.round(100*used/(60*p.budget))
+    const budgetMinutes = Math.round(60 * Number(p.budget))
+    const percent = Math.round(100*used/budgetMinutes)
+    const diff = budgetMinutes - used
+    const status = percent > 100 ? { cls: 'over', text: 'Presupuesto excedido' }
+      : percent >= 80 ? { cls: 'warn', text: 'Cerca del límite' }
+      : { cls: 'ok', text: 'En control' }
+    const remainingText = diff >= 0 ? 'Quedan ' + duration(diff) : 'Excedido por ' + duration(-diff)
     return '<article style="--accent:'+color(p.color)+'"><div class="line"><b class="label">'+escapeHTML(p.name)+'</b>'+actions('project',p)+'</div>'+
       '<div class="track"><div style="width:'+Math.min(100,percent)+'%"></div></div>'+
-      '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h</span><b class="'+(percent>100?'danger':'')+'">'+percent+' %</b></div></article>'
+      '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h</span><b class="'+(percent>100?'danger':'')+'">'+percent+' %</b></div>'+
+      '<div class="meta-status"><span class="remaining">'+remainingText+'</span><span class="badge '+status.cls+'">'+status.text+'</span></div></article>'
   }).join('') || '<p>Crea tu primer proyecto para poder registrar sesiones.</p>'
   renderWeek()
 }
